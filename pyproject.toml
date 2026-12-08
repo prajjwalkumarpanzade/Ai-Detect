@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 # "aidetect" is taken on PyPI by an unrelated project; the import name and CLI stay `aidetect`.
 name = "aidetect-offline"
-version = "0.3.0"
+version = "0.3.1"
 description = "Offline, explainable, sentence-level AI-text detector (no LLM at inference)."
 readme = "README.md"
 requires-python = ">=3.12"  # the released model needs xgboost 3.4, which needs 3.12
