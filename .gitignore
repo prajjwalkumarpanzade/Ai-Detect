@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+data/raw/
+data/processed/
+*.pkl
+*.pkl.gz
+.ipynb_checkpoints/
+models/
+
+# personal sample, kept local only
+samples/linkedin_ai_post.txt

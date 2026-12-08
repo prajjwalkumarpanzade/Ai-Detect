@@ -1,0 +1,144 @@
+# AI-style markers. Each entry:
+#   pattern:  label (and literal text for type word/phrase)
+#   type:     word | phrase | regex     (default: word)
+#   category: vocab | phrase | transition_opener | hedge | structure
+#   weight:   0..1, the probability-like contribution of one match
+#   forms:    optional extra literal forms (inflections) for word entries
+#
+# word/phrase: case-insensitive, whole-word, flexible whitespace, ' matches ’.
+# regex: Python regex, compiled with IGNORECASE unless `case_sensitive: true`.
+# Weights are hand-set seeds; Phase 4 will learn data-driven weights.
+
+version: 1
+entries:
+  # ---------------- vocab ----------------
+  - {pattern: delve, forms: [delves, delved, delving], category: vocab, weight: 0.35}
+  - {pattern: tapestry, forms: [tapestries], category: vocab, weight: 0.35}
+  - {pattern: multifaceted, category: vocab, weight: 0.25}
+  - {pattern: realm, forms: [realms], category: vocab, weight: 0.2}
+  - {pattern: intricate, forms: [intricacies, intricately], category: vocab, weight: 0.2}
+  - {pattern: testament, category: vocab, weight: 0.25}
+  - {pattern: showcase, forms: [showcases, showcased, showcasing], category: vocab, weight: 0.15}
+  - {pattern: leverage, forms: [leverages, leveraged, leveraging], category: vocab, weight: 0.15}
+  - {pattern: harness, forms: [harnesses, harnessed, harnessing], category: vocab, weight: 0.12}
+  - {pattern: navigate, forms: [navigates, navigating, navigated], category: vocab, weight: 0.1}
+  - {pattern: landscape, forms: [landscapes], category: vocab, weight: 0.12}
+  - {pattern: seamless, forms: [seamlessly], category: vocab, weight: 0.2}
+  - {pattern: robust, category: vocab, weight: 0.1}
+  - {pattern: comprehensive, category: vocab, weight: 0.1}
+  - {pattern: crucial, forms: [crucially], category: vocab, weight: 0.12}
+  - {pattern: nuanced, forms: [nuance, nuances], category: vocab, weight: 0.15}
+  - {pattern: holistic, category: vocab, weight: 0.2}
+  - {pattern: unparalleled, category: vocab, weight: 0.2}
+  - {pattern: vibrant, category: vocab, weight: 0.15}
+  - {pattern: bustling, category: vocab, weight: 0.2}
+  - {pattern: embark, forms: [embarks, embarked, embarking], category: vocab, weight: 0.2}
+  - {pattern: enhance, forms: [enhances, enhanced, enhancing], category: vocab, weight: 0.08}
+  - {pattern: empower, forms: [empowers, empowered, empowering], category: vocab, weight: 0.12}
+  - {pattern: resonate, forms: [resonates, resonated, resonating], category: vocab, weight: 0.15}
+  - {pattern: interplay, category: vocab, weight: 0.2}
+  - {pattern: plethora, category: vocab, weight: 0.2}
+  - {pattern: ever-evolving, category: vocab, weight: 0.3}
+  - {pattern: ever-changing, category: vocab, weight: 0.2}
+  - {pattern: cutting-edge, category: vocab, weight: 0.15}
+  - {pattern: game-changer, forms: [game-changing], category: vocab, weight: 0.2}
+  - {pattern: synergy, forms: [synergies], category: vocab, weight: 0.15}
+  - {pattern: commendable, category: vocab, weight: 0.2}
+  - {pattern: profound, forms: [profoundly], category: vocab, weight: 0.1}
+  - {pattern: bolster, forms: [bolsters, bolstered, bolstering], category: vocab, weight: 0.15}
+  - {pattern: streamline, forms: [streamlines, streamlined, streamlining], category: vocab, weight: 0.1}
+  - {pattern: utilize, forms: [utilizes, utilized, utilizing, utilise, utilises], category: vocab, weight: 0.1}
+
+  # ---------------- phrases ----------------
+  - {pattern: "it's important to note", type: phrase, category: phrase, weight: 0.45}
+  - {pattern: "it is important to note", type: phrase, category: phrase, weight: 0.45}
+  - {pattern: "it's worth noting", type: phrase, category: hedge, weight: 0.4}
+  - {pattern: "it is worth noting", type: phrase, category: hedge, weight: 0.4}
+  - {pattern: "it is essential to", type: phrase, category: phrase, weight: 0.3}
+  - {pattern: "it's essential to", type: phrase, category: phrase, weight: 0.3}
+  - {pattern: "in today's fast-paced world", type: phrase, category: phrase, weight: 0.6}
+  - {pattern: "in today's digital age", type: phrase, category: phrase, weight: 0.5}
+  - {pattern: "in today's world", type: phrase, category: phrase, weight: 0.3}
+  - {pattern: "plays a crucial role", type: phrase, category: phrase, weight: 0.45}
+  - {pattern: "plays a vital role", type: phrase, category: phrase, weight: 0.45}
+  - {pattern: "plays a pivotal role", type: phrase, category: phrase, weight: 0.5}
+  - {pattern: "plays a significant role", type: phrase, category: phrase, weight: 0.35}
+  - {pattern: "a testament to", type: phrase, category: phrase, weight: 0.4}
+  - {pattern: "rich tapestry", type: phrase, category: phrase, weight: 0.5}
+  - {pattern: "navigate the complexities", type: phrase, category: phrase, weight: 0.5}
+  - {pattern: "the complexities of", type: phrase, category: phrase, weight: 0.2}
+  - {pattern: "a wide range of", type: phrase, category: phrase, weight: 0.15}
+  - {pattern: "a myriad of", type: phrase, category: phrase, weight: 0.3}
+  - {pattern: "a plethora of", type: phrase, category: phrase, weight: 0.3}
+  - {pattern: "serves as a", type: phrase, category: phrase, weight: 0.2}
+  - {pattern: "stands as a", type: phrase, category: phrase, weight: 0.3}
+  - {pattern: "the importance of", type: phrase, category: phrase, weight: 0.1}
+  - {pattern: "ever-evolving landscape", type: phrase, category: phrase, weight: 0.5}
+  - {pattern: "pave the way", type: phrase, forms: ["paves the way", "paving the way", "paved the way"], category: phrase, weight: 0.3}
+  - {pattern: "when it comes to", type: phrase, category: phrase, weight: 0.15}
+  - {pattern: "in order to", type: phrase, category: phrase, weight: 0.05}
+  - {pattern: "embark on a journey", type: phrase, forms: ["embarking on a journey"], category: phrase, weight: 0.55}
+  - {pattern: "unlock the potential", type: phrase, forms: ["unlocking the potential", "unlock the full potential"], category: phrase, weight: 0.45}
+  - {pattern: "a deeper understanding", type: phrase, category: phrase, weight: 0.3}
+  - {pattern: "a sense of", type: phrase, category: phrase, weight: 0.1}
+  - {pattern: "I hope this helps", type: phrase, category: phrase, weight: 0.6}
+  - {pattern: "as an AI language model", type: phrase, category: phrase, weight: 0.95}
+  - {pattern: "I don't have personal", type: phrase, category: phrase, weight: 0.7}
+  - {pattern: "let's dive in", type: phrase, forms: ["let's dive into"], category: phrase, weight: 0.35}
+  - {pattern: "in summary", type: phrase, category: phrase, weight: 0.2}
+
+  # ---------------- hedges ----------------
+  - {pattern: "it can be argued", type: phrase, category: hedge, weight: 0.25}
+  - {pattern: "it is crucial to", type: phrase, category: hedge, weight: 0.3}
+  - {pattern: "it's crucial to", type: phrase, category: hedge, weight: 0.3}
+
+  # ---------------- transition openers (sentence-initial) ----------------
+  - {pattern: "Additionally", type: regex, regex: '^\W*Additionally\b', category: transition_opener, weight: 0.25}
+  - {pattern: "Furthermore", type: regex, regex: '^\W*Furthermore\b', category: transition_opener, weight: 0.25}
+  - {pattern: "In conclusion", type: regex, regex: '^\W*In conclusion\b', category: transition_opener, weight: 0.35}
+  - {pattern: "Overall", type: regex, regex: '^\W*Overall\b', category: transition_opener, weight: 0.2}
+  - {pattern: "In addition", type: regex, regex: '^\W*In addition\b', category: transition_opener, weight: 0.15}
+  - {pattern: "Ultimately", type: regex, regex: '^\W*Ultimately\b', category: transition_opener, weight: 0.2}
+  - {pattern: "Importantly", type: regex, regex: '^\W*Importantly\b', category: transition_opener, weight: 0.2}
+  - {pattern: "By doing so", type: regex, regex: '^\W*By doing so\b', category: transition_opener, weight: 0.25}
+
+  # ---------------- AI-leaning words from the EDA (topic-matched log-odds, both sources) ----------------
+  - {pattern: potential, category: vocab, weight: 0.06}
+  - {pattern: significant, forms: [significantly], category: vocab, weight: 0.06}
+  - {pattern: challenges, category: vocab, weight: 0.06}
+  - {pattern: additionally, category: vocab, weight: 0.1}
+
+  # ---------------- social-post / 2024+ LLM tells (low weights; see scripts/validate_lexicon.py) ----------------
+  # Re-validated on all data incl. 447 human vs 447 AI social posts (local LLMs + Claude):
+  # arrow/emoji bullet 13x, "Here's what/why" 7x, "drop a comment" 6x, "thrilled to announce" 2.6x;
+  # "Agree?/Thoughts?", "unlocking the future" and the reveal question never fired on humans.
+  # Removed: "excited to announce" and "That's not X." (as common in human text).
+  - {pattern: "thrilled to announce", type: phrase, forms: ["thrilled to share"], category: phrase, weight: 0.3}
+  - {pattern: "delighted to announce", type: phrase, forms: ["delighted to share"], category: phrase, weight: 0.3}
+  - {pattern: "pivotal moment", type: phrase, category: phrase, weight: 0.35}
+  - {pattern: "unlocking the future", type: phrase, forms: ["unlocking the power", "unlock the power"], category: phrase, weight: 0.4}
+  - {pattern: "let that sink in", type: phrase, category: phrase, weight: 0.4}
+  - {pattern: "read that again", type: phrase, category: phrase, weight: 0.4}
+  - {pattern: "drop a comment", type: phrase, forms: ["let me know in the comments", "share your thoughts in the comments"], category: phrase, weight: 0.3}
+  - {pattern: "Here's what/why/how", type: regex, regex: '^\W*Here(?:''s| is) (?:what|why|how|the (?:thing|truth|kicker|catch|deal))\b', category: structure, weight: 0.2}
+  - {pattern: "one-line reveal question", type: regex, regex: '^\W*(?:The (?:result|kicker|truth|catch|secret|lesson|best part|twist|answer)|What happened next|Why does this matter|Why it matters)\?\s*$', category: structure, weight: 0.3}
+  - {pattern: "Comment \"X\" call to action", type: regex, regex: '\bComment\s+["“‘''][A-Za-z0-9 ]{1,20}["”’'']', category: structure, weight: 0.3}
+  - {pattern: "Agree? / Thoughts?", type: regex, regex: '^\W*(?:Agree|Thoughts|Your thoughts|What do you think|What''s your take)\?\s*\W*$', category: structure, weight: 0.2}
+  - {pattern: "arrow/emoji bullet", type: regex, regex: '^\s*(?:→|➡️?|\U0001F449|✅|\U0001F539|\U0001F680|✨|\U0001F4A1)', category: structure, weight: 0.1, case_sensitive: true}
+
+  # ---------------- structure ----------------
+  - pattern: "not just X, but Y"
+    type: regex
+    regex: '\bnot (?:just|only|merely)\b[^.!?]{1,80}?\bbut(?: also)?\b'
+    category: structure
+    weight: 0.25
+  - pattern: "rule-of-three list"
+    type: regex
+    regex: '\b\w+(?: \w+)?, \w+(?: \w+)?, and \w+'
+    category: structure
+    weight: 0.12
+  - pattern: "whether you're X or Y"
+    type: regex
+    regex: '\bwhether you(?:''re| are)\b'
+    category: structure
+    weight: 0.3

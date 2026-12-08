@@ -1,0 +1,15 @@
+.venv
+.git
+data
+notebooks
+reports
+tests
+scripts
+samples
+dist
+build
+**/__pycache__
+*.egg-info
+.pytest_cache
+models/*
+!models/detector
