@@ -34,6 +34,9 @@ def _load_model(path: str | None = None) -> None:
     except Exception as e:  # missing extras or a broken bundle: serve the heuristic
         log.warning("model not loaded (%s); using heuristic", e)
         m = None
+    if m is None:
+        log.warning("no trained model: serving the rules-only heuristic (much weaker). "
+                    "Run `aidetect download-model` and restart.")
     STATE["model"] = m
     STATE["model_name"] = m.name if m is not None else "heuristic"
     default_engine()  # compile the lexicon once

@@ -256,12 +256,16 @@ class Detector:
 
 
 def default_model_dir() -> Path | None:
-    """$AIDETECT_MODEL_DIR, else <repo>/models/detector if it exists."""
+    """$AIDETECT_MODEL_DIR, else <repo>/models/detector, else the downloaded bundle."""
+    from .download import user_model_dir
+
     env = os.environ.get("AIDETECT_MODEL_DIR")
     if env:
         return Path(env)
-    p = Path(__file__).resolve().parent.parent / "models" / "detector"
-    return p if (p / "model.joblib").exists() else None
+    for p in (Path(__file__).resolve().parent.parent / "models" / "detector", user_model_dir()):
+        if (p / "model.joblib").exists():
+            return p
+    return None
 
 
 def load_default_detector() -> Detector | None:

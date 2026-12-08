@@ -4,7 +4,7 @@
 
 AIDetect gives every sentence a score and a plain-language reason. It flags sentences such as *"1 AI phrase: 'it's important to note'"* or *"arrow/emoji bullet"*. It runs entirely on your machine: no LLM and no network calls.
 
-![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![tests](https://img.shields.io/badge/tests-61%20passing-brightgreen)
+![python](https://img.shields.io/badge/python-3.12%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![tests](https://img.shields.io/badge/tests-69%20passing-brightgreen)
 
 > [!WARNING]
 > **Do not use this to accuse anyone.** In our benchmark, about **29% of essays by non-native English writers** score above 0.5, and about a third of paraphrased AI text is missed. No current detector, this one included, is reliable enough to judge a person's work. Treat scores as a hint, never as proof. See [Limitations](#limitations).
@@ -19,16 +19,27 @@ AIDetect gives every sentence a score and a plain-language reason. It flags sent
 
 ## Quick start
 
+Requires Python 3.12+.
+
+```bash
+pip install "aidetect-offline[model,api]"
+aidetect download-model                 # one-time: fetches the trained model (~9 MB)
+
+aidetect essay.txt --highlight          # terminal
+aidetect-server                         # web UI at http://127.0.0.1:8000
+```
+
+`download-model` gets the model from this repo's [GitHub Releases](https://github.com/prajjwalkumarpanzade/Ai-Detect/releases). It checks the file's SHA-256 against a value pinned in the package before installing, and stores the model in your user data folder (`%LOCALAPPDATA%\aidetect` on Windows, `~/.local/share/aidetect` on Linux, `~/Library/Application Support/aidetect` on macOS; override with `AIDETECT_HOME`). Without the model, AIDetect falls back to a rules-only heuristic that misses most AI text and prints a warning saying so.
+
+**From source:**
+
 ```bash
 git clone https://github.com/prajjwalkumarpanzade/Ai-Detect.git aidetect && cd aidetect
 python -m venv .venv
 .venv\Scripts\activate                  # Windows  (source .venv/bin/activate on Linux/macOS)
-pip install -e ".[model,api]"
-
-aidetect samples/ai_sample.txt --highlight
+pip install -e ".[model,api,dev]"
+aidetect download-model                 # or train your own: see "Train the model"
 ```
-
-**No trained model is included in the repository.** Without one, AIDetect falls back to a simple rules-only heuristic. To get the real detector, [train it](#train-the-model) (about 1–1.5 hours on a laptop CPU, plus about 2.5 GB of downloads).
 
 ## Usage
 
@@ -44,7 +55,7 @@ aidetect essay.txt --model models/detector-full   # pick a model bundle
 aidetect essay.txt --heuristic                # rules-only scorer, no model needed
 ```
 
-The model is loaded from `$AIDETECT_MODEL_DIR`, or from `models/detector` if that variable is not set.
+The model is loaded from `$AIDETECT_MODEL_DIR`, else `models/detector` in a source checkout, else the model installed by `aidetect download-model`.
 
 ### Web UI and REST API
 
@@ -169,8 +180,10 @@ python scripts/retrain_all.py        # prepare data → n-gram LM → both model
 - **Held out from training entirely:** the unseen-generator set (GPT-4, Mistral-chat, Cohere-chat), the RAID adversarial-attack set and the non-native essays.
 - **LinkedIn AI posts.** `generate_posts.py` creates them from the dataset's prompts in two styles: plain announcements and "viral creator" posts. It works with Ollama or with any OpenAI-compatible endpoint. Hand-written batches can be added with `import_post_batches.py`. The posts used for the published numbers come from local models plus a set written with Claude. They are not redistributed.
 
+**Publishing a new model (maintainers):** run `python scripts/package_model.py`. It writes `release/aidetect-detector-v1.zip` and prints its SHA-256. Upload the zip to a GitHub Release, then update `MODEL_URL` and `MODEL_SHA256` in [`aidetect/download.py`](https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/aidetect/download.py) and release a new package version. A retrained model needs a new release tag and file name, because installed packages pin the old hash.
+
 > [!CAUTION]
-> Model bundles are saved with joblib, which uses pickle. **Only load bundles you trained yourself or fully trust.**
+> Model bundles are saved with joblib, which uses pickle. **Only load bundles you trained yourself or fully trust.** `aidetect download-model` only installs the official bundle, after checking its SHA-256.
 
 ## Data and licences
 
@@ -203,7 +216,7 @@ HC3's human answers are pre-tokenised ("Should n't"), so they are detokenised be
 - [x] LinkedIn-style social posts
 - [ ] Native student-essay control (Kaggle) to separate non-native bias from domain gap
 - [ ] The other 4 RAID domains and newer generators
-- [ ] Downloadable pretrained model bundle and PyPI release (`aidetect-offline`)
+- [x] Downloadable pretrained model (`aidetect download-model`)
 
 ## Contributing
 

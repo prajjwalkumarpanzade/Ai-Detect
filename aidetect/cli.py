@@ -1,4 +1,4 @@
-"""Command line: ``aidetect FILE [--highlight] [--json]``."""
+"""Command line: `aidetect FILE [--highlight] [--json]` and `aidetect download-model`."""
 
 from __future__ import annotations
 
@@ -9,10 +9,11 @@ import sys
 from . import __version__
 from .highlight import MIN_WORDS, DetectionResult, detect
 
+# Same colour-blind-safe bands as the web UI (blue / amber / rose); red is also underlined.
 STYLES = {
-    "green": "black on #b7e4c7",
-    "yellow": "black on #ffe08a",
-    "red": "white on #c0392b",
+    "green": "black on #cfe2f7",
+    "yellow": "black on #ffcc33",
+    "red": "black on #f28cb1 underline",
     "none": "",
 }
 
@@ -67,23 +68,43 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="aidetect",
         description="Offline, explainable, sentence-level AI-text detector.",
+        epilog="First run: aidetect download-model  (fetches the trained model, ~9 MB).",
     )
     p.add_argument("file", help="text file to analyse, or '-' for stdin")
     p.add_argument("--highlight", action="store_true", help="print the text with coloured sentences")
     p.add_argument("--json", action="store_true", help="print the result as JSON")
     p.add_argument("--min-words", type=int, default=MIN_WORDS, help=f"default {MIN_WORDS}")
     p.add_argument("--model", metavar="DIR",
-                   help="trained detector bundle (default: $AIDETECT_MODEL_DIR or models/detector)")
+                   help="trained detector bundle (default: $AIDETECT_MODEL_DIR, models/detector, or the downloaded model)")
     p.add_argument("--heuristic", action="store_true", help="use the v0 heuristic even if a model exists")
     p.add_argument("--version", action="version", version=f"aidetect {__version__}")
     return p
 
 
+def _download_main(argv: list[str]) -> int:
+    p = argparse.ArgumentParser(prog="aidetect download-model",
+                                description="Download the pretrained detector (~9 MB) and verify its checksum.")
+    p.add_argument("--dest", metavar="DIR", help="install directory (default: per-user data directory)")
+    p.add_argument("--force", action="store_true", help="re-download even if a model is installed")
+    a = p.parse_args(argv)
+    from .download import download_model
+
+    try:
+        download_model(a.dest, force=a.force)
+    except (OSError, ValueError) as e:
+        print(f"aidetect: download failed: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["download-model"]:
+        return _download_main(argv[1:])
+    args = build_parser().parse_args(argv)
 
     try:
         text = _read(args.file)
@@ -98,11 +119,17 @@ def main(argv: list[str] | None = None) -> int:
 
             model = Detector.load(args.model) if args.model else load_default_detector()
         except ImportError as e:
-            if args.model:
-                print(f"aidetect: model support not installed ({e}); "
-                      "pip install 'aidetect-offline[model]'. Using heuristic.", file=sys.stderr)
-        except OSError as e:
-            print(f"aidetect: cannot load model ({e}); using heuristic", file=sys.stderr)
+            print(f"aidetect: model support not installed ({e}); using the rules-only heuristic (much weaker).\n"
+                  "  Install it with: pip install 'aidetect-offline[model]'  then run: aidetect download-model",
+                  file=sys.stderr)
+        except Exception as e:  # unreadable bundle or incompatible library versions
+            print(f"aidetect: cannot load model ({e}); using the rules-only heuristic.\n"
+                  "  Try: pip install -U 'aidetect-offline[model]'  and  aidetect download-model --force",
+                  file=sys.stderr)
+        else:
+            if model is None:
+                print("aidetect: no trained model found, using the rules-only heuristic (much weaker).\n"
+                      "  Get the model (~9 MB): aidetect download-model", file=sys.stderr)
 
     res = detect(text, min_words=args.min_words, model=model)
 

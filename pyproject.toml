@@ -8,7 +8,7 @@ name = "aidetect-offline"
 version = "0.3.0"
 description = "Offline, explainable, sentence-level AI-text detector (no LLM at inference)."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"  # the released model needs xgboost 3.4, which needs 3.12
 license = { text = "MIT" }
 authors = [{ name = "Prajjwal Panzade" }]
 keywords = ["ai-detection", "stylometry", "nlp", "xgboost", "explainability"]
@@ -32,7 +32,8 @@ Issues = "https://github.com/prajjwalkumarpanzade/Ai-Detect/issues"
 Benchmark = "https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/reports/benchmark.md"
 
 [project.optional-dependencies]
-model = ["numpy>=1.26", "pandas>=2.1", "scikit-learn>=1.6", "xgboost>=2.0", "joblib>=1.3"]
+# scikit-learn/xgboost are pinned to the versions the released model was saved with (it is a pickle).
+model = ["numpy>=1.26", "pandas>=2.1", "scikit-learn>=1.9,<1.10", "xgboost>=3.4,<4", "joblib>=1.3"]
 api = ["fastapi>=0.110", "uvicorn>=0.29"]
 mcp = ["mcp>=2.0"]
 all = ["aidetect-offline[model,api,mcp]"]
