@@ -1,7 +1,7 @@
 # aidetect API + web UI. Works as-is on Hugging Face Spaces (Docker SDK, port 7860) and Render.
 #   docker build -t aidetect .
 #   docker run -p 7860:7860 aidetect        -> http://localhost:7860
-# Needs a trained bundle at models/detector (python scripts/train_model.py ...).
+# The model is downloaded at build time (checksum-verified); see deploy/huggingface for a PyPI-based Space.
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -19,9 +19,9 @@ WORKDIR /app
 
 COPY pyproject.toml README.md ./
 COPY aidetect ./aidetect
-RUN pip install ".[model,api]"
+RUN pip install ".[model,api]" \
+    && aidetect download-model --dest /app/models/detector
 
-COPY models/detector ./models/detector
 USER app
 
 EXPOSE 7860

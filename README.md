@@ -93,7 +93,7 @@ This exposes one tool, `detect_ai_text(text, min_words=80, include_green=False)`
 ### Docker
 
 ```bash
-docker build -t aidetect .          # copies models/detector into the image, so train first
+docker build -t aidetect .          # downloads the model during the build
 docker run -p 7860:7860 aidetect    # http://localhost:7860
 ```
 
