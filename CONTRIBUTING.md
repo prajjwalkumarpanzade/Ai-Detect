@@ -5,7 +5,7 @@ Thanks for helping. Bug reports, new evaluation data and lexicon fixes are all w
 ## Set up
 
 ```bash
-git clone <repo-url> && cd aidetect
+git clone https://github.com/prajjwalkumarpanzade/Ai-Detect.git aidetect && cd aidetect
 python -m venv .venv
 .venv\Scripts\activate             # Windows  (source .venv/bin/activate on Linux/macOS)
 pip install -e ".[dev,model,api]"

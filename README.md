@@ -20,7 +20,7 @@ AIDetect gives every sentence a score and a plain-language reason. It flags sent
 ## Quick start
 
 ```bash
-git clone <repo-url> aidetect && cd aidetect
+git clone https://github.com/prajjwalkumarpanzade/Ai-Detect.git aidetect && cd aidetect
 python -m venv .venv
 .venv\Scripts\activate                  # Windows  (source .venv/bin/activate on Linux/macOS)
 pip install -e ".[model,api]"
@@ -65,7 +65,7 @@ curl -X POST http://127.0.0.1:8000/detect -H "Content-Type: application/json" -d
                 "reasons": ["1 AI phrase: 'in today's fast-paced world'", "low burstiness (...)"]}]}
 ```
 
-- **Bands:** green < 0.5 ≤ yellow ≤ 0.8 < red. These were tuned so that only about 3% of human sentences turn red ([reports/highlight_tuning.md](reports/highlight_tuning.md)).
+- **Bands:** green < 0.5 ≤ yellow ≤ 0.8 < red. These were tuned so that only about 3% of human sentences turn red ([reports/highlight_tuning.md](https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/reports/highlight_tuning.md)).
 - **Offsets:** `start`/`end` are offsets into your original text, counted in Unicode code points (Python string indices). In JavaScript, slice `Array.from(text)` rather than the string, or emoji will shift the spans.
 - **Short input:** texts under 80 words return `"status": "insufficient_text"`.
 - **Size limit:** requests are limited to 50,000 characters.
@@ -114,19 +114,19 @@ text ─► normalise ─► split into sentences ─► features per sentence (
 
 | Module | Role |
 |---|---|
-| [`segment.py`](aidetect/segment.py) | Regex sentence splitter. It handles abbreviations, decimals and list or emoji lines, and keeps character offsets. It also normalises input: it removes zero-width characters and maps Cyrillic/Greek look-alike letters to Latin. Optional spaCy backend. |
-| [`lexicon.yaml`](aidetect/lexicon.yaml) + [`rules.py`](aidetect/rules.py) | About 100 weighted words, phrases, sentence openers and structural patterns. Each rule was checked against human and AI text with `scripts/validate_lexicon.py`. A sentence's rule score is the noisy-OR of its matches. |
-| [`features.py`](aidetect/features.py) | Per sentence: length, punctuation rates, transition opener, Flesch reading ease, function-word ratio. Per window: burstiness, type-token ratio, hapax ratio. |
-| [`ngram_lm.py`](aidetect/ngram_lm.py) | Pure-Python Kneser-Ney trigram language model. It is used only by the non-default full model. |
-| [`model.py`](aidetect/model.py) | Stacks the features and the TF-IDF score, then runs XGBoost with isotonic calibration and TreeSHAP reasons. |
-| [`highlight.py`](aidetect/highlight.py) | Scores and smooths sentences, assigns bands and computes the overall score, weighted by sentence length. |
-| [`api.py`](aidetect/api.py) · [`web/`](aidetect/web/index.html) · [`mcp_server.py`](aidetect/mcp_server.py) | FastAPI service, single-page UI and MCP tool. |
+| [`segment.py`](https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/aidetect/segment.py) | Regex sentence splitter. It handles abbreviations, decimals and list or emoji lines, and keeps character offsets. It also normalises input: it removes zero-width characters and maps Cyrillic/Greek look-alike letters to Latin. Optional spaCy backend. |
+| [`lexicon.yaml`](https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/aidetect/lexicon.yaml) + [`rules.py`](https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/aidetect/rules.py) | About 100 weighted words, phrases, sentence openers and structural patterns. Each rule was checked against human and AI text with `scripts/validate_lexicon.py`. A sentence's rule score is the noisy-OR of its matches. |
+| [`features.py`](https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/aidetect/features.py) | Per sentence: length, punctuation rates, transition opener, Flesch reading ease, function-word ratio. Per window: burstiness, type-token ratio, hapax ratio. |
+| [`ngram_lm.py`](https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/aidetect/ngram_lm.py) | Pure-Python Kneser-Ney trigram language model. It is used only by the non-default full model. |
+| [`model.py`](https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/aidetect/model.py) | Stacks the features and the TF-IDF score, then runs XGBoost with isotonic calibration and TreeSHAP reasons. |
+| [`highlight.py`](https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/aidetect/highlight.py) | Scores and smooths sentences, assigns bands and computes the overall score, weighted by sentence length. |
+| [`api.py`](https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/aidetect/api.py) · [`web/`](https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/aidetect/web/index.html) · [`mcp_server.py`](https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/aidetect/mcp_server.py) | FastAPI service, single-page UI and MCP tool. |
 
 **Why the default model leaves out perplexity:** perplexity, type-token ratio and hapax ratio make non-native English look "AI-like" (Liang et al., 2023). The default `detector-nobias` model drops them. It gives up 0.011 ROC-AUC, but at a strict threshold it flags non-native writers far less often, and it generalises better to generators it has never seen.
 
 ## Benchmark
 
-These are document-level results on topics held out from training. The overall score is the length-weighted mean of the smoothed sentence scores. Full tables are in [reports/benchmark.md](reports/benchmark.md).
+These are document-level results on topics held out from training. The overall score is the length-weighted mean of the smoothed sentence scores. Full tables are in [reports/benchmark.md](https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/reports/benchmark.md).
 
 | system | ROC-AUC | TPR @ 1% FPR | native FPR@0.5 | non-native FPR@0.5 | non-native FPR @ native-1% threshold | unseen GPT-4 TPR@0.5 | paraphrased TPR@0.5 |
 |---|---|---|---|---|---|---|---|
@@ -144,7 +144,7 @@ These are document-level results on topics held out from training. The overall s
 
 **Adversarial attacks:** input normalisation keeps detection at 79–86% under homoglyph, zero-width-space, whitespace and spelling attacks. Paraphrasing (64%) and synonym swaps (71%) are the hardest.
 
-**Text length:** shorter texts give much weaker evidence. These figures were measured on the v0.2 model ([reports/length.md](reports/length.md)):
+**Text length:** shorter texts give much weaker evidence. These figures were measured on the v0.2 model ([reports/length.md](https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/reports/length.md)):
 
 | words (median) | ROC-AUC | native FPR@0.5 | native FPR@0.8 |
 |---|---|---|---|
@@ -207,8 +207,8 @@ HC3's human answers are pre-tokenised ("Should n't"), so they are detokenised be
 
 ## Contributing
 
-Contributions are welcome, especially evaluation data, lexicon fixes and false-positive reports. See [CONTRIBUTING.md](CONTRIBUTING.md). Run `pytest -q` before opening a pull request.
+Contributions are welcome, especially evaluation data, lexicon fixes and false-positive reports. See [CONTRIBUTING.md](https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/CONTRIBUTING.md). Run `pytest -q` before opening a pull request.
 
 ## Licence
 
-The code is MIT-licensed ([LICENSE](LICENSE)). The datasets keep their own licences (see above). A model you train inherits obligations from the data you trained it on, so check them before redistributing a bundle.
+The code is MIT-licensed ([LICENSE](https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/LICENSE)). The datasets keep their own licences (see above). A model you train inherits obligations from the data you trained it on, so check them before redistributing a bundle.

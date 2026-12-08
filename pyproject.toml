@@ -10,6 +10,7 @@ description = "Offline, explainable, sentence-level AI-text detector (no LLM at 
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
+authors = [{ name = "Prajjwal Panzade" }]
 keywords = ["ai-detection", "stylometry", "nlp", "xgboost", "explainability"]
 classifiers = [
   "Programming Language :: Python :: 3",
@@ -23,6 +24,12 @@ dependencies = [
   "pyyaml>=6.0",
   "rich>=13.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/prajjwalkumarpanzade/Ai-Detect"
+Repository = "https://github.com/prajjwalkumarpanzade/Ai-Detect"
+Issues = "https://github.com/prajjwalkumarpanzade/Ai-Detect/issues"
+Benchmark = "https://github.com/prajjwalkumarpanzade/Ai-Detect/blob/master/reports/benchmark.md"
 
 [project.optional-dependencies]
 model = ["numpy>=1.26", "pandas>=2.1", "scikit-learn>=1.6", "xgboost>=2.0", "joblib>=1.3"]
