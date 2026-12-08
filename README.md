@@ -4,6 +4,8 @@
 
 AIDetect gives every sentence a score and a plain-language reason. It flags sentences such as *"1 AI phrase: 'it's important to note'"* or *"arrow/emoji bullet"*. It runs entirely on your machine: no LLM and no network calls.
 
+**[Try it online →](https://huggingface.co/spaces/prajjwalkumar/aidetect)** · [PyPI](https://pypi.org/project/aidetect-offline/)
+
 ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![tests](https://img.shields.io/badge/tests-69%20passing-brightgreen)
 
 > [!WARNING]

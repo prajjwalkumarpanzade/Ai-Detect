@@ -1,0 +1,2 @@
+# Files consumed on Linux (Hugging Face Space build) must keep LF line endings.
+deploy/huggingface/*.txt text eol=lf
